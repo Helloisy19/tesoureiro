@@ -1,17 +1,17 @@
 async function carregarDados() {
     try {
-        const respostaEntradas = await fetch('http://localhost:8080/tesouraria/entradas');
+        const respostaEntradas = await fetch('https://tesoureiroback-1.onrender.com/tesouraria/entradas');
         if(!respostaEntradas.ok){
             throw new Error('Erro ao carregar entradas');
         }
         const entradas = await respostaEntradas.json();
         const TotalEntradas = entradas.reduce((total,entrada) => {return total + Number(entrada.valor || 0)}, 0);
 
-        const respostaDespesas = await fetch('http://localhost:8080/tesouraria/despesas');
+        const respostaDespesas = await fetch('https://tesoureiroback-1.onrender.com/tesouraria/despesas');
         const despesas = await respostaDespesas.json();
         const TotalDespesas = despesas.reduce((total, despesa) => {return total + Number(despesa.valor || 0)}, 0);
 
-        const respostaSaldo = await fetch('http://localhost:8080/tesouraria/saldo');
+        const respostaSaldo = await fetch('https://tesoureiroback-1.onrender.com/tesouraria/saldo');
         const saldo = Number(await respostaSaldo.json());
 
         const moeda = (valor) => { return valor.toLocaleString('pt-BR',{ style:'currency', currency:'BRL' }) };
