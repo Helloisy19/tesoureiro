@@ -22,12 +22,21 @@ async function carregarDados() {
         console.error('Erro ao carregar dados financeiros:', error);
     }
 }
-document.addEventListener('DOMContentLoaded', carregarDados);
-const entrada = document.querySelector(".entrada");
-entrada.addEventListener("click", function(){
-    window.location.href = entradas = "https://helloisy19.github.io/entradas/";
-})
-const despesa = document.querySelector(".despesa");
-despesa.addEventListener("click", function(){
-    window.location.href = despesa = "despesas = https://helloisy19.github.io/despesas/"
-})
+document.addEventListener('DOMContentLoaded', () => {
+    carregarDados();
+
+    const entrada = document.querySelector(".entrada");
+    if (entrada) {
+        entrada.addEventListener("click", function() {
+            window.location.href = "https://helloisy19.github.io/entradas/";
+        });
+    }
+
+    const despesa = document.querySelector(".despesa");
+    if (despesa) {
+        despesa.addEventListener("click", function() {
+            window.location.href = "https://helloisy19.github.io/despesas/";
+        });
+    }
+});
+
