@@ -25,9 +25,9 @@ async function carregarDados() {
 document.addEventListener('DOMContentLoaded', carregarDados);
 const entrada = document.querySelector(".entrada");
 entrada.addEventListener("click", function(){
-    window.location.href = (entradas = "https://helloisy19.github.io/entradas/");
+    window.location.href = entradas = "https://helloisy19.github.io/entradas/";
 })
 const despesa = document.querySelector(".despesa");
 despesa.addEventListener("click", function(){
-    window.location.href = (despesa = "despesas = https://helloisy19.github.io/despesas/")
+    window.location.href = despesa = "despesas = https://helloisy19.github.io/despesas/"
 })
